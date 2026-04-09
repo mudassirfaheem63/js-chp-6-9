@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Marks Calculator</title>
+</head>
+<body>
+<H1>Result:</H1>
+<script>
+
+var a = 10
+var valueOfA = `The value of a is: ${a}`
+document.write(valueOfA + "<br>" + "<br>" + "<br>")
+
+++a;
+var valueOfA = `The value of ++a is: ${a}`
+document.write(valueOfA + "<br>")
+var nowValueOfA = `Now the value of a is: ${a}`
+document.write(nowValueOfA + "<br>" + "<br>" + "<br>")
+
+a++;
+var valueOfA = `The value of a++ is: ${a}`
+document.write(valueOfA + "<br>")
+var nowValueOfA = `Now the value of a is: ${a}`
+document.write(nowValueOfA + "<br>" + "<br>" + "<br>")
+
+--a;
+var valueOfA = `The value of --a is: ${a}`
+document.write(valueOfA + "<br>")
+var nowValueOfA = `Now the value of a is: ${a}`
+document.write(nowValueOfA + "<br>" + "<br>" + "<br>")
+
+a--;
+var valueOfA = `The value of a-- is: ${a}`
+document.write(valueOfA + "<br>")
+var nowValueOfA = `Now the value of a is: ${a}`
+document.write(nowValueOfA + "<br>" + "<br>" + "<br>")
+
+var a1 = 2
+var valueofa = `The value of a1 is: ${a1}`
+document.write(valueofa + "<br>" )
+var b1 = 1
+var valueofb = `The value of b1 is: ${b1}`
+document.write(valueofb + "<br>" )
+var result = --a1 - --b1 + ++b1 + b1--
+var valueofresult = `The result of --a1 - --b1 + ++b1 + b1-- is: ${result}`
+document.write(valueofresult + "<br>" + "<br>" + "<br>")
+
+var enterTheName = prompt("Enter your name")
+var greeting = `Welcome ${enterTheName} to the JavaScript world!`
+document.write(greeting + "<br>" + "<br>" + "<br>")
+
+
+var enterTheNumber = +prompt("Enter a number to show its multiplication table")
+if (enterTheNumber === 0) {
+    for (var i = 1; i <= 10; i++) {
+        var result = 5 * i
+        var valueOfResult = `5 x ${i} = ${result}`
+        document.writeln(valueOfResult + "<br>" )
+    }
+} else {
+    for (var i = 1; i <= 10; i++) {
+        var result = enterTheNumber * i
+        var valueOfResult = `${enterTheNumber} x ${i} = ${result}`
+        document.writeln(valueOfResult + "<br>" )
+    }
+}
+
+var subjects = [];
+var obtainedMarks = [];
+var percentages = [];
+
+for(let i = 0; i < 3; i++) {
+    var subjectName = prompt("Enter the name of subject " + (i + 1));
+    subjects.push(subjectName.toUpperCase());
+    
+    var marks = +prompt("Enter the obtained marks of " + subjectName);
+    obtainedMarks.push(marks);
+    
+    var totalMarks = 100;
+    var percent = (marks / totalMarks) * 100;
+    percentages.push(percent);
+}
+
+var totalMarksOfAllSubjects = 100 + 100 + 100;
+var totalObtainedMarks = obtainedMarks[0] + obtainedMarks[1] + obtainedMarks[2];
+var totalPercentage = (totalObtainedMarks / totalMarksOfAllSubjects) * 100;
+
+var html = '<table border="1" cellpadding="10">';
+
+html += '<tr>';
+html += '<th>Subject</th>';
+html += '<th>Total Marks</th>';
+html += '<th>Obtained Marks</th>';
+html += '<th>Percentage</th>';
+html += '</tr>';
+
+for(let i = 0; i < 3; i++) {
+    html += '<tr>';
+    html += '<td>' + subjects[i] + '</td>';
+    html += '<td>' + 100 + '</td>';
+    html += '<td>' + obtainedMarks[i] + '</td>';
+    html += '<td>' + percentages[i].toFixed(0) + '%' + '</td>';
+    html += '</tr>';
+}
+
+html += '<tr>';
+html += '<td><strong>TOTAL</strong></td>';
+html += '<td><strong>' + totalMarksOfAllSubjects + '</strong></td>';
+html += '<td><strong>' + totalObtainedMarks + '</strong></td>';
+html += '<td><strong>' + totalPercentage.toFixed(0) + '%</strong></td>';
+html += '</tr>';
+
+html += '</table>';
+
+document.write(html);
+</script>
+
+</body>
+</html>
